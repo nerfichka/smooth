@@ -1,26 +1,35 @@
-# Changing Smooth
+# Changing Smooth Islands
 
 Start with [docs/DESIGN.md](docs/DESIGN.md); it is short and says which rules must hold.
-Questions about the code are welcome in `#development` on [Discord](https://discord.gg/ypYdthMUR6); bugs and changes belong here on GitHub.
+Use the `islands` branch for the fork. `main` is the compatibility proposal for upstream. For Python-only development, see the [SDK](python/README.md).
 
 ## Building
 
 [Rust](https://rustup.rs) and the Visual Studio C++ build tools are all that is needed.
 
-```
-cargo build -p smooth-shell --profile fast     builds in seconds, runs like the release
-target\fast\smooth.exe --try                   beside your taskbar, no keys taken
+```powershell
+cargo build --locked -p smooth-shell --profile fast
+$env:SMOOTH_HOME = "$PWD\out\dev-profile"
+.\target\fast\smooth.exe --try
 ```
 
 Please use `--try` while working. If you do hide the taskbar and something goes wrong, `smooth --restore` brings it back.
 
 ## Before you send a change
 
+```powershell
+Remove-Item Env:SMOOTH_HOME -ErrorAction SilentlyContinue
+cargo fmt --all -- --check
+cargo clippy --workspace --locked --all-targets -- -D warnings
+cargo test --workspace --locked
+python -B -S -m unittest discover -s python
+cargo test --locked -p smooth-shell plugins::tests -- --ignored
+python -B -S python/check_panel.py target/fast/smooth.exe
 ```
-cargo fmt --all
-cargo clippy --workspace --all-targets
-cargo test --workspace
-```
+
+The last check starts and closes a real trial bar with its own temporary profile. It requires a Windows desktop.
+For release builds use `cargo build --locked --release -p smooth-shell`. The `islands-vX.Y.Z` tag must match
+the workspace version and changelog. The optional release workflow creates a draft when dispatched on that tag.
 
 - Logic belongs in `core`, with a test. A bug that can be tested gets a test that failed before the fix.
 - A change to a view comes with a picture: `smooth --render home out.png`, dark and light, and once with `de` or `ru`, whose texts are

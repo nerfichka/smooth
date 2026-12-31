@@ -571,7 +571,7 @@ Windows, unless it has a window.
 
 ## Plugins
 
-A plugin is a process that prints lines; the README has the format. `core/plugins.rs` reads the lines, `platform/plugins.rs` runs the process,
+A plugin is a process that prints lines; [the protocol](PROTOCOL.md) describes the format. `core/plugins.rs` reads the lines, `platform/plugins.rs` runs the process,
 `shell/plugins.rs` decides which ones run. The interpreter, if needed, lives in the child process. It is not a sandbox: the
 process has the rights of the user, which is why none is on by default and the settings say so.
 
@@ -587,6 +587,11 @@ With `refresh_seconds`, the shell keeps a due date and the last face. A single t
 Only one automatic snapshot starts at a time; explicit clicks may start another idle plugin. There is no catch-up loop.
 The next delay starts after success. Zero schedules no further automatic run. Failure or timeout leaves a manual restart action.
 Run numbers reject stale replies. Settings imports cannot enable new plugins; the local configuration and plugin directory must be trusted.
+
+The Python button copies a starter and the helper embedded at build time into a new folder. It opens Notepad without running the script.
+One Windows directory notification per enabled folder whose command includes `main.py` watches the script timestamp and length.
+Saves within 350 ms are coalesced. Reloading code reuses the approved command and restarts the folder's process. The explicit
+refresh action restarts all enabled plugins and rescans manifests. There is no polling loop.
 
 Shared groups are opt-in. A `[[islands]]` list in the manifest expands into `plugin:folder:key` entries. Only the folder is a filesystem name.
 The first enabled member starts one process, and removing the last drops its job. A single shell timer covers every group; visible members
@@ -629,7 +634,7 @@ So two things have to stay as they are, because older versions rely on them: the
 
 ## Files
 
-In `%LOCALAPPDATA%\Smooth` (or the folder in `SMOOTH_HOME`):
+In `%LOCALAPPDATA%\Smooth Islands` (or the folder in `SMOOTH_HOME`):
 
 | | |
 |---|---|
