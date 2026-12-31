@@ -22,6 +22,8 @@ def counter(click):
     item.row("Добавить один", f"Сейчас: {count}", id="plus")
     item.row("Сбросить", id="zero")
     return item
+
+
 @app.island('Мой остров')
 def hello(click):
     return Island('Привет!')

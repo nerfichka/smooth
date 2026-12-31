@@ -88,7 +88,7 @@ def main():
     (preview / "group.json").write_text(json.dumps(group, ensure_ascii=False), encoding="utf-8")
     width = max(640, 165 * len(keys))
     render("bar", "bar.png", "plugin-group=group.json", f"screen={width}x1080")
-    render("settings-islands", "settings.png", "plugin-group=group.json", "scroll=855")
+    render("settings-islands", "settings.png", "plugin-group=group.json")
     print(preview)
 
 
