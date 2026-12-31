@@ -731,10 +731,6 @@ fn islands(l: &mut List) {
         }
         return;
     }
-    l.section(tr("On the bar"));
-    if !cfg.bar.locked {
-        l.note(tr("Drag islands along the bar to arrange them."));
-    }
     let ends = match cfg.bar.edge.upright() {
         true => [tr("Top"), tr("Bottom")],
         // Where one reads from right to left, the first group is on the right.
@@ -762,6 +758,34 @@ fn islands(l: &mut List) {
             }
         }
     };
+    l.section(tr("Plugins"));
+    l.note(tr("Each is a program that can do whatever you can on this computer. Switch on only those you trust."));
+    l.button("Python 3.11+", "main.py · smooth_plugin.py · plugin.toml", tr("Create a Python island"), Act::NewPythonIsland);
+    let guide = if smooth_core::i18n::language_code() == "ru" { "python/README.md" } else { "docs/FORK.md" };
+    l.button("Python API", "nerfichka/smooth", tr("Open in the browser"), Act::Url(format!("https://github.com/nerfichka/smooth/blob/islands/{guide}")));
+    let mut last = None;
+    for (id, p) in &st.plugins {
+        match p {
+            Ok(m) => {
+                if let Some(owner) = crate::plugins::python_owner(*id, m) {
+                    if last != Some(owner) {
+                        last = Some(owner);
+                        l.button(&format!("{}\\main.py", owner.name()), tr("Save to reload the script"), tr("Open"), Act::EditPythonIsland(owner));
+                    }
+                }
+                place(l, Island::Plugin(*id), &m.about);
+            }
+            Err(wrong) => {
+                let _ = l.row(id.name(), wrong, 0.0);
+            }
+        }
+    }
+    l.button(tr("Plugins folder"), tr("Every plugin has a folder of its own here"), tr("Open"), Act::Url(crate::plugins::dir().to_string_lossy().into()));
+    l.button(tr("Reload plugins"), "", tr("Refresh"), Act::ReloadPlugins);
+    l.section(tr("On the bar"));
+    if !cfg.bar.locked {
+        l.note(tr("Drag islands along the bar to arrange them."));
+    }
     for i in Island::ALL.iter().copied() {
         place(l, i, "");
         let now = cfg.bar.zone(i);
@@ -829,17 +853,6 @@ fn islands(l: &mut List) {
         c.bar.tray_arrow ^= true;
         c.bar.place_tray();
     });
-    l.section(tr("Plugins"));
-    l.note(tr("Each is a program that can do whatever you can on this computer. Switch on only those you trust."));
-    for (id, p) in &st.plugins {
-        match p {
-            Ok(m) => place(l, Island::Plugin(*id), &m.about),
-            Err(wrong) => {
-                let _ = l.row(id.name(), wrong, 0.0);
-            }
-        }
-    }
-    l.button(tr("Plugins folder"), tr("Every plugin has a folder of its own here"), tr("Open"), Act::Url(crate::plugins::dir().to_string_lossy().into()));
     l.section(tr("Clock and status"));
     let symbol = |l: &mut List, name: &str, s: Symbol| {
         let on = cfg.status.shows(s);

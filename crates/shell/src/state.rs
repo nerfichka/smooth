@@ -400,6 +400,9 @@ pub enum Act {
     /// Tell a plugin what was clicked.
     Plugin(Id, String),
     PluginRestart(Id),
+    NewPythonIsland,
+    EditPythonIsland(Id),
+    ReloadPlugins,
     ColorPicker,
     Quit,
     RestartExplorer,

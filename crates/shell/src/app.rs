@@ -60,6 +60,7 @@ pub enum Tick {
     PluginUpdate,
     SharedUpdate,
     PluginTimeout(smooth_core::plugins::Id, u32),
+    PluginSaved(smooth_core::plugins::Id),
     Minute,
     Second,
     /// The next second on the clock of the bar.
@@ -412,6 +413,7 @@ pub struct App {
     /// The plugins that run, and the number of the start of each; see `plugins`.
     pub running: HashMap<smooth_core::plugins::Id, crate::plugins::Running>,
     pub groups: HashMap<smooth_core::plugins::Id, crate::plugins::Group>,
+    pub plugin_watches: HashMap<smooth_core::plugins::Id, os::files::Watch>,
     pub snapshots: HashMap<smooth_core::plugins::Id, Instant>,
     /// How many times one was started.
     pub runs: u32,
@@ -576,6 +578,7 @@ impl App {
             pins_were: vec![],
             running: HashMap::new(),
             groups: HashMap::new(),
+            plugin_watches: HashMap::new(),
             snapshots: HashMap::new(),
             runs: 0,
             quit: false,
@@ -918,6 +921,11 @@ impl App {
         match t {
             Tick::PluginUpdate => self.update_plugin(),
             Tick::SharedUpdate => self.update_groups(),
+            Tick::PluginSaved(id) => {
+                if self.plugin_watches.contains_key(&id) {
+                    self.reload_plugins(Some(id));
+                }
+            }
             Tick::PluginTimeout(id, run) => self.plugin_said(id, run, os::plugins::Event::Snapshot(Err("Timeout (15 s)".into()))),
             Tick::StartGroup => self.arm_start_group(),
             Tick::Minute => {
@@ -1978,6 +1986,12 @@ impl App {
             }
             Msg::Picked(p) => self.picked(p),
             Msg::Plugin(id, run, e) => self.plugin_said(id, run, e),
+            Msg::PluginEdited(id) => self.later(Tick::PluginSaved(id), 350),
+            Msg::PluginCreated(Ok(id)) => {
+                self.plugins();
+                self.edit_python_island(id);
+            }
+            Msg::PluginCreated(Err(e)) | Msg::EditorFailed(e) => self.say(tr("That did not work"), &e),
             Msg::Drives(d) => {
                 if self.st.drives != d {
                     self.st.drives = d;

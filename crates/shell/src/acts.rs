@@ -756,6 +756,9 @@ impl App {
             }
             Act::Plugin(id, what) => self.click_plugin(id, &what),
             Act::PluginRestart(id) => self.restart_plugin(id),
+            Act::NewPythonIsland => self.create_python_island(),
+            Act::EditPythonIsland(id) => self.edit_python_island(id),
+            Act::ReloadPlugins => self.reload_plugins(None),
             Act::ColorPicker => {
                 self.close(false);
                 crate::pick::colour(&self.link);

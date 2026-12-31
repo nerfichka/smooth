@@ -7,11 +7,55 @@ use smooth_core::plugins::{self, Face, Id, Manifest, Member};
 use smooth_platform::plugins::{snapshot, start, Event};
 use std::cell::Cell;
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 pub fn dir() -> PathBuf {
     file("plugins")
+}
+
+const STARTER: &str = include_str!("../../../python/starter.py");
+const SDK: &str = include_str!("../../../python/smooth_plugin.py");
+
+// Reserve a fresh directory first. Never run the script to discover a disabled island.
+fn create_starter(root: &Path, enabled: &[Id]) -> std::io::Result<Id> {
+    use std::fs;
+    fs::create_dir_all(root)?;
+    for n in 1..=9999 {
+        let folder = format!("python-{n}");
+        if enabled.iter().any(|id| id.name() == folder) {
+            continue;
+        }
+        let path = root.join(&folder);
+        match fs::create_dir(&path) {
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            result => result?,
+        }
+        let id = Id::new(&folder).ok_or_else(|| std::io::Error::other("Too many plugins"))?;
+        fs::write(path.join("main.py"), STARTER)?;
+        fs::write(path.join("smooth_plugin.py"), SDK)?;
+        let manifest = format!("name = \"Python {n}\"\nabout = \"{folder}/main.py\"\ncommand = [\"python.exe\", \"-B\", \"-S\", \"main.py\"]\n");
+        fs::write(path.join("plugin.toml"), manifest)?;
+        return Ok(id);
+    }
+    Err(std::io::Error::other("Too many Python islands"))
+}
+
+pub fn python_owner(id: Id, manifest: &Manifest) -> Option<Id> {
+    manifest.command.iter().any(|s| s == "main.py").then(|| manifest.shared.as_ref().map_or(id, |(owner, _)| *owner))
+}
+
+fn watch_script(folder: &Path, mut edited: impl FnMut() + Send + 'static) -> Option<smooth_platform::files::Watch> {
+    let path = folder.join("main.py");
+    let stamp = move || path.metadata().ok().map(|m| (m.modified().ok(), m.len()));
+    let mut last = stamp();
+    smooth_platform::files::watch(folder, move || {
+        // Ignore errors.txt and temporary files. Editors often replace the entire script.
+        let next = stamp();
+        if next != std::mem::replace(&mut last, next) && next.is_some() {
+            edited();
+        }
+    })
 }
 
 pub struct Running {
@@ -125,6 +169,55 @@ fn earliest(dates: &HashMap<Id, Instant>, busy: bool, visible: impl Fn(Id) -> bo
 }
 
 impl App {
+    pub fn create_python_island(&self) {
+        let enabled = on(&self.st.cfg);
+        let link = self.link.clone();
+        smooth_platform::util::thread("new island", move || link.send(Msg::PluginCreated(create_starter(&dir(), &enabled).map_err(|e| e.to_string()))));
+    }
+
+    pub fn edit_python_island(&self, owner: Id) {
+        let link = self.link.clone();
+        let path = dir().join(owner.name()).join("main.py");
+        smooth_platform::util::thread("edit island", move || {
+            // Opening a .py via its file association could execute it.
+            let editor = PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into())).join("System32/notepad.exe");
+            if let Err(e) = std::process::Command::new(editor).arg(&path).spawn() {
+                link.send(Msg::EditorFailed(format!("{}: {e}", path.display())));
+            }
+        });
+    }
+
+    pub fn reload_plugins(&mut self, only: Option<Id>) {
+        let ids: Vec<_> = self.st.faces.keys().copied().collect();
+        for id in ids {
+            let owner = self.st.plugin(id).and_then(|m| m.shared.as_ref()).map_or(id, |m| m.0);
+            if only.is_none_or(|target| target == owner) {
+                self.groups.remove(&owner);
+                self.stop_plugin(id);
+                self.cancel(Tick::PluginSaved(owner));
+            }
+        }
+        if only.is_some() {
+            // Saving Python code shouldn't rescan other folders or change any launch command.
+            self.start_wanted();
+        } else {
+            self.plugins();
+        }
+    }
+
+    fn watch_plugins(&mut self, wanted: &[Id]) {
+        let owners: Vec<_> = wanted.iter().filter_map(|&id| python_owner(id, self.st.plugin(id)?)).collect();
+        self.plugin_watches.retain(|id, _| owners.contains(id));
+        for owner in owners {
+            if let std::collections::hash_map::Entry::Vacant(slot) = self.plugin_watches.entry(owner) {
+                let link = self.link.clone();
+                if let Some(watch) = watch_script(&dir().join(owner.name()), move || link.send(Msg::PluginEdited(owner))) {
+                    slot.insert(watch);
+                }
+            }
+        }
+    }
+
     /// Look what is there, start what is on the bar and end the rest.
     pub fn plugins(&mut self) {
         let old = std::mem::replace(&mut self.st.plugins, found());
@@ -139,7 +232,13 @@ impl App {
         for id in removed {
             self.stop_plugin(id);
         }
+        self.start_wanted();
+    }
+
+    fn start_wanted(&mut self) {
+        let wanted = on(&self.st.cfg);
         self.sync_groups(&wanted);
+        self.watch_plugins(&wanted);
         for id in wanted {
             // One that has ended stays that way until it is asked for again.
             if self.st.faces.contains_key(&id) {
@@ -361,6 +460,24 @@ impl App {
 mod tests {
     use super::*;
     use smooth_core::config::Zone;
+
+    #[test]
+    fn create_isolated_python_islands() {
+        let root = std::env::temp_dir().join(format!("smooth-starter-{}-{:?}", std::process::id(), std::thread::current().id()));
+        let stale = Id::new("python-1").unwrap();
+        let a = create_starter(&root, &[stale]).unwrap();
+        assert_eq!(a.name(), "python-2");
+        let folder = root.join(a.name());
+        let file = folder.join("main.py");
+        let m = plugins::manifest(a, &std::fs::read_to_string(folder.join("plugin.toml")).unwrap()).unwrap();
+        assert_eq!(python_owner(a, &m), Some(a));
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), STARTER);
+        assert_eq!(std::fs::read_to_string(folder.join("smooth_plugin.py")).unwrap(), SDK);
+        std::fs::write(&file, "custom").unwrap();
+        assert_ne!(create_starter(&root, &[stale]).unwrap(), a);
+        assert_eq!(std::fs::read_to_string(file).unwrap(), "custom");
+        let _ = std::fs::remove_dir_all(root);
+    }
 
     #[test]
     fn group_members_keep_independent_positions_after_reload() {

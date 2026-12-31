@@ -141,6 +141,9 @@ pub enum Msg {
     Picked(Option<(Color, i32, i32, bool)>),
     /// From a plugin, and from which start of it.
     Plugin(smooth_core::plugins::Id, u32, os::plugins::Event),
+    PluginEdited(smooth_core::plugins::Id),
+    PluginCreated(Result<smooth_core::plugins::Id, String>),
+    EditorFailed(String),
 }
 
 /// A way back to the interface's thread, which it wakes up.
