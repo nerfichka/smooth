@@ -5,6 +5,16 @@ those who use Smooth: what they will notice, in plain words.
 
 ## 0.7.1
 
+### Smooth Islands for Windows 11
+
+- This independent fork of [Smooth](https://github.com/fursonek/smooth) brings [@Alby7503's plugin work](https://github.com/fursonek/smooth/pull/341) to 0.7.1.
+- Download `smooth.exe` for x64. Exit other taskbar replacements first. Run `smooth.exe --try` to keep the Windows taskbar visible.
+- Install Python 3.11+ on PATH for custom Python islands. In Settings → Islands, create a Python island and choose Middle. Click the star, edit `main.py` and save to reload.
+- Plugins run as you. Enable only code you trust. Settings and updates are separate from upstream Smooth.
+- [Русская инструкция](https://github.com/nerfichka/smooth/blob/islands/docs/FORK.ru.md) · [Python examples](https://github.com/nerfichka/smooth/tree/islands/python)
+
+## Upstream 0.7.1
+
 ### Fixed
 
 - Notifications show in the pill at once again. In 0.7.0 they could come many seconds late, or only with the next one.

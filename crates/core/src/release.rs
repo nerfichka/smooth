@@ -4,7 +4,7 @@ use serde_json::Value;
 use std::fmt;
 
 /// Where releases come from.
-pub const REPO: &str = "fursonek/smooth";
+pub const REPO: &str = "nerfichka/smooth";
 /// The file of a release that is the program, for this processor. Older copies know the first name only.
 const FILE: &str = if cfg!(target_arch = "aarch64") { "smooth-arm64.exe" } else { "smooth.exe" };
 /// Nothing this program has a reason to be bigger than.
@@ -59,7 +59,7 @@ pub fn read(json: &str) -> Option<Release> {
     let file = v.get("assets")?.as_array()?.iter().find(|a| text(a, "name") == FILE)?;
     let digest = text(file, "digest").to_lowercase();
     let r = Release {
-        version: Version::parse(&text(&v, "tag_name"))?,
+        version: Version::parse(text(&v, "tag_name").strip_prefix("islands-v")?)?,
         notes: notes(&text(&v, "body")),
         url: text(file, "browser_download_url"),
         size: file.get("size")?.as_u64()?,
@@ -151,12 +151,12 @@ mod tests {
 
     fn answer(change: impl Fn(&mut Value)) -> Option<Release> {
         let mut v = serde_json::json!({
-            "tag_name": "v0.3.0", "draft": false, "prerelease": false, "html_url": "https://github.com/fursonek/smooth/releases/tag/v0.3.0",
+            "tag_name": "islands-v0.3.0", "draft": false, "prerelease": false, "html_url": "https://github.com/nerfichka/smooth/releases/tag/islands-v0.3.0",
             "body": "## New\r\n\r\n- **Updates** from the [program](https://x.y/z) itself,\r\n  with `notes`\r\n* Second\r\n\r\nThanks!\r\n",
             "assets": [{
                 "name": FILE, "size": 3000000, "digest": "sha256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD",
-                "url": "https://api.github.com/repos/fursonek/smooth/releases/assets/1",
-                "browser_download_url": "https://github.com/fursonek/smooth/releases/download/v0.3.0/smooth.exe",
+                "url": "https://api.github.com/repos/nerfichka/smooth/releases/assets/1",
+                "browser_download_url": "https://github.com/nerfichka/smooth/releases/download/islands-v0.3.0/smooth.exe",
             }],
         });
         change(&mut v);
@@ -195,6 +195,8 @@ mod tests {
     /// Whatever cannot be checked, or comes from somewhere else, is not offered.
     #[test]
     fn not_a_release() {
+        assert_eq!(answer(|v| v["tag_name"] = "v0.3.0".into()), None);
+        assert_eq!(answer(|v| v["assets"][0]["browser_download_url"] = "https://github.com/fursonek/smooth/releases/download/v0.3.0/smooth.exe".into()), None);
         assert_eq!(answer(|v| v["prerelease"] = true.into()), None);
         assert_eq!(answer(|v| v["assets"][0]["name"] = OTHER.into()), None);
         assert_eq!(answer(|v| v["assets"][0]["digest"] = Value::Null), None);

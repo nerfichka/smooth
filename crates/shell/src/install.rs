@@ -22,7 +22,7 @@ type Done = windows::core::Result<()>;
 const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
 /// Task Manager's switch for it.
 const APPROVED: &str = r"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run";
-const REMOVE: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Smooth";
+const REMOVE: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Smooth Islands";
 
 fn exe() -> PathBuf {
     std::env::current_exe().unwrap_or_default()
@@ -61,10 +61,10 @@ fn folder(var: &str, rest: &str) -> PathBuf {
     PathBuf::from(std::env::var_os(var).unwrap_or_default()).join(rest)
 }
 fn home() -> PathBuf {
-    folder("LOCALAPPDATA", r"Programs\Smooth")
+    folder("LOCALAPPDATA", r"Programs\Smooth Islands")
 }
 fn shortcut() -> PathBuf {
-    folder("APPDATA", r"Microsoft\Windows\Start Menu\Programs\Smooth.lnk")
+    folder("APPDATA", r"Microsoft\Windows\Start Menu\Programs\Smooth Islands.lnk")
 }
 
 /// Ask the running copy to leave, and wait until its file is free.
@@ -181,14 +181,14 @@ pub fn failed(e: &Error) {
         return eprintln!("{e}");
     }
     unsafe {
-        MessageBoxW(None, &HSTRING::from(e.message()), w!("Smooth"), MB_OK | MB_ICONERROR);
+        MessageBoxW(None, &HSTRING::from(e.message()), w!("Smooth Islands"), MB_OK | MB_ICONERROR);
     }
 }
 
 // Claude Code tells its status line command how much of the limits is used. Being that command
 // is the documented way to know, and needs no access to the user's account.
 
-const FLAG: &str = "--claude-statusline";
+pub const FLAG: &str = "--islands-claude-statusline";
 
 fn claude_settings() -> PathBuf {
     std::env::var_os("CLAUDE_CONFIG_DIR").map(PathBuf::from).unwrap_or_else(|| folder("USERPROFILE", ".claude")).join("settings.json")
@@ -201,7 +201,7 @@ fn claude_account() -> String {
 }
 /// How the settings of Claude Code were before Smooth first changed them.
 fn before_us(settings: &Path) -> PathBuf {
-    settings.with_extension("json.before-smooth")
+    settings.with_extension("json.before-smooth-islands")
 }
 /// The status line the user had before, which keeps working.
 fn earlier_line() -> PathBuf {
@@ -341,13 +341,14 @@ mod tests {
     }
     #[test]
     fn knows_which_copy_a_status_line_runs() {
-        assert_eq!(copy("C:/Apps/smooth.exe --claude-statusline"), Some(Path::new("C:/Apps/smooth.exe")));
-        assert_eq!(copy("\"C:/My Apps/smooth.exe\" --claude-statusline"), Some(Path::new("C:/My Apps/smooth.exe")));
+        assert_eq!(copy("C:/Apps/smooth.exe --claude-statusline"), None);
+        assert_eq!(copy("C:/Apps/smooth.exe --islands-claude-statusline"), Some(Path::new("C:/Apps/smooth.exe")));
+        assert_eq!(copy("\"C:/My Apps/smooth.exe\" --islands-claude-statusline"), Some(Path::new("C:/My Apps/smooth.exe")));
         for own in [
-            "bash -c 'C:/Apps/smooth.exe --claude-statusline | head -1'",
-            "& \"C:/Apps/smooth.exe\" --claude-statusline",
-            "C:/wrap.exe C:/Apps/smooth.exe --claude-statusline",
-            "~/smooth.exe --claude-statusline",
+            "bash -c 'C:/Apps/smooth.exe --islands-claude-statusline | head -1'",
+            "& \"C:/Apps/smooth.exe\" --islands-claude-statusline",
+            "C:/wrap.exe C:/Apps/smooth.exe --islands-claude-statusline",
+            "~/smooth.exe --islands-claude-statusline",
             "ccusage statusline",
         ] {
             assert_eq!(copy(own), None, "{own}");
