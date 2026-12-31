@@ -933,6 +933,7 @@ They wait in the pill for a moment, to be dragged where you need them = De vente
 A file waits in the pill once it is complete, to be opened or dragged away = En fil venter i pillen, når den er færdig, til at blive åbnet eller trukket væk
 Downloaded = Hentet
 Plugins = Udvidelser
+Script editor = Scripteditor
 Create a Python island = Opret en Python-ø
 Save to reload the script = Gem filen for at genindlæse scriptet
 Reload plugins = Genindlæs udvidelser

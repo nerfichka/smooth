@@ -539,6 +539,7 @@ Titles next to the icons = Títulos ao lado dos ícones
 While there is room for them = Enquanto houver espaço
 App icon size = Tamanho dos ícones
 Plugins = Plugins
+Script editor = Editor de scripts
 Create a Python island = Criar uma ilha em Python
 Save to reload the script = Salve o arquivo para recarregar o script
 Reload plugins = Recarregar plugins

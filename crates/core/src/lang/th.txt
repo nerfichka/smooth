@@ -934,6 +934,7 @@ They wait in the pill for a moment, to be dragged where you need them = ภา�
 A file waits in the pill once it is complete, to be opened or dragged away = ไฟล์ที่ดาวน์โหลดเสร็จจะรอใน Pill ให้เปิดหรือลากออกไปได้
 Downloaded = ดาวน์โหลดเสร็จแล้ว
 Plugins = ปลั๊กอิน
+Script editor = ตัวแก้ไขสคริปต์
 Create a Python island = สร้างเกาะด้วย Python
 Save to reload the script = บันทึกไฟล์เพื่อโหลดสคริปต์ใหม่
 Reload plugins = โหลดปลั๊กอินใหม่

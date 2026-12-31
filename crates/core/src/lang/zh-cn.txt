@@ -538,6 +538,7 @@ Titles next to the icons = 在图标旁显示标题
 While there is room for them = 空间足够时
 App icon size = 应用图标大小
 Plugins = 插件
+Script editor = 脚本编辑器
 Create a Python island = 创建 Python 岛
 Save to reload the script = 保存文件后重新加载脚本
 Reload plugins = 重新加载插件

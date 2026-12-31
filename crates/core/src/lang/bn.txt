@@ -932,6 +932,7 @@ They wait in the pill for a moment, to be dragged where you need them = কি�
 A file waits in the pill once it is complete, to be opened or dragged away = ফাইল পুরো হলে পিলে অপেক্ষা করে, খোলার বা টেনে নেওয়ার জন্য
 Downloaded = ডাউনলোড হয়েছে
 Plugins = প্লাগইন
+Script editor = স্ক্রিপ্ট সম্পাদক
 Create a Python island = Python দ্বীপ তৈরি করুন
 Save to reload the script = স্ক্রিপ্ট পুনরায় লোড করতে সংরক্ষণ করুন
 Reload plugins = প্লাগইন পুনরায় লোড করুন

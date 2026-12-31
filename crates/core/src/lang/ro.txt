@@ -931,6 +931,7 @@ They wait in the pill for a moment, to be dragged where you need them = Așteapt
 A file waits in the pill once it is complete, to be opened or dragged away = Un fișier așteaptă în pastilă când e complet, ca să fie deschis sau tras
 Downloaded = Descărcat
 Plugins = Extensii
+Script editor = Editor de scripturi
 Create a Python island = Creează o insulă în Python
 Save to reload the script = Salvează fișierul pentru a reîncărca scriptul
 Reload plugins = Reîncarcă extensiile

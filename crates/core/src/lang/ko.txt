@@ -537,6 +537,7 @@ Titles next to the icons = 아이콘 옆에 제목 표시
 While there is room for them = 공간이 있을 때만
 App icon size = 앱 아이콘 크기
 Plugins = 플러그인
+Script editor = 스크립트 편집기
 Create a Python island = Python 아일랜드 만들기
 Save to reload the script = 파일을 저장하면 스크립트가 다시 로드됩니다
 Reload plugins = 플러그인 다시 로드

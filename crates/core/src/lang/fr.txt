@@ -536,6 +536,7 @@ Next one = Suivante
 Show all = Tout afficher
 An icon each = Une icône chacune
 Plugins = Extensions
+Script editor = Éditeur de scripts
 Create a Python island = Créer un îlot en Python
 Save to reload the script = Enregistrez le fichier pour recharger le script
 Reload plugins = Recharger les extensions

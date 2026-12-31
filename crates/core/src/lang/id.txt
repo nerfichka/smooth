@@ -932,6 +932,7 @@ They wait in the pill for a moment, to be dragged where you need them = Menunggu
 A file waits in the pill once it is complete, to be opened or dragged away = File menunggu di pil setelah selesai, untuk dibuka atau diseret
 Downloaded = Terunduh
 Plugins = Pengaya
+Script editor = Editor skrip
 Create a Python island = Buat pulau Python
 Save to reload the script = Simpan berkas untuk memuat ulang skrip
 Reload plugins = Muat ulang pengaya

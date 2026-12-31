@@ -539,6 +539,7 @@ Its windows = Các cửa sổ
 Titles next to the icons = Tiêu đề cạnh biểu tượng
 While there is room for them = Khi còn chỗ
 Plugins = Tiện ích bổ sung
+Script editor = Trình chỉnh sửa tập lệnh
 Create a Python island = Tạo đảo bằng Python
 Save to reload the script = Lưu tệp để tải lại tập lệnh
 Reload plugins = Tải lại tiện ích bổ sung

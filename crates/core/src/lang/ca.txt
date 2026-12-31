@@ -937,6 +937,7 @@ They wait in the pill for a moment, to be dragged where you need them = S'espere
 A file waits in the pill once it is complete, to be opened or dragged away = Un fitxer s'espera a la píndola quan s'ha completat, per obrir-lo o arrossegar-lo
 Downloaded = S'ha baixat
 Plugins = Connectors
+Script editor = Editor de scripts
 Create a Python island = Crea una illa amb Python
 Save to reload the script = Desa el fitxer per tornar a carregar l’script
 Reload plugins = Torna a carregar els connectors

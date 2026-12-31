@@ -538,6 +538,7 @@ Its windows = Pencereleri
 Titles next to the icons = Simgelerin yanında başlıklar
 While there is room for them = Yer olduğu sürece
 Plugins = Eklentiler
+Script editor = Betik düzenleyici
 Create a Python island = Python adası oluştur
 Save to reload the script = Betiği yeniden yüklemek için dosyayı kaydedin
 Reload plugins = Eklentileri yeniden yükle

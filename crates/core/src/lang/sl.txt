@@ -935,6 +935,7 @@ They wait in the pill for a moment, to be dragged where you need them = Za trenu
 A file waits in the pill once it is complete, to be opened or dragged away = Prenesena datoteka počaka v kapsuli, da jo odpreš ali povlečeš
 Downloaded = Preneseno
 Plugins = Vtičniki
+Script editor = Urejevalnik skriptov
 Create a Python island = Ustvari otok v Pythonu
 Save to reload the script = Shranite datoteko za ponovno nalaganje skripta
 Reload plugins = Znova naloži vtičnike

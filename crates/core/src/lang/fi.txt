@@ -934,6 +934,7 @@ They wait in the pill for a moment, to be dragged where you need them = Ne odott
 A file waits in the pill once it is complete, to be opened or dragged away = Valmis tiedosto odottaa pillerissä avaamista tai muualle vetämistä
 Downloaded = Ladattu
 Plugins = Lisäosat
+Script editor = Komentosarjaeditori
 Create a Python island = Luo Python-saareke
 Save to reload the script = Lataa komentosarja uudelleen tallentamalla tiedosto
 Reload plugins = Lataa lisäosat uudelleen

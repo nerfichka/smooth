@@ -14,7 +14,7 @@ These five islands come from [one Python file](python/monitor.py). Click the CPU
 
 1. Exit other taskbar replacements. Download `smooth.exe` and run `.\smooth.exe --try` in PowerShell to keep the Windows taskbar visible. Start normally to replace it. Run the file a second time to open settings.
 2. For Python islands, install [Python 3.11+](https://www.python.org/downloads/windows/) with `python.exe` on PATH before starting Smooth Islands. The helper and starter are included in the executable. No Rust or pip required.
-3. In **Settings → Islands → Plugins**, select **Create a Python island**. Notepad opens `main.py`. Choose **Middle** for **Python 1** and click the star to increase the counter.
+3. In **Settings → Islands → Plugins**, select **Create a Python island**. Smooth opens `main.py` in VS Code if installed. Use **Script editor → Choose** to select another editor. Choose **Middle** for **Python 1** and click the star to increase the counter.
 4. Replace the file with this example and save. The bar now says **Ready**. Click to toggle it.
 
 ```python

@@ -538,6 +538,7 @@ Titles next to the icons = 在圖示旁顯示標題
 While there is room for them = 空間足夠時
 App icon size = 應用程式圖示大小
 Plugins = 外掛程式
+Script editor = 指令碼編輯器
 Create a Python island = 建立 Python 島
 Save to reload the script = 儲存檔案後重新載入指令碼
 Reload plugins = 重新載入外掛程式

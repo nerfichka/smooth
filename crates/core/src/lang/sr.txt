@@ -936,6 +936,7 @@ They wait in the pill for a moment, to be dragged where you need them = Nakratko
 A file waits in the pill once it is complete, to be opened or dragged away = Gotova datoteka čeka u kapsuli da je otvoriš ili prevučeš
 Downloaded = Preuzeto
 Plugins = Додаци
+Script editor = Уређивач скрипти
 Create a Python island = Направи острво у Python-у
 Save to reload the script = Сачувајте датотеку да бисте поново учитали скрипту
 Reload plugins = Поново учитај додатке

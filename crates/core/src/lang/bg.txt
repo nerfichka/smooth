@@ -936,6 +936,7 @@ They wait in the pill for a moment, to be dragged where you need them = Изча
 A file waits in the pill once it is complete, to be opened or dragged away = Завършеният файл изчаква в капсулата, за да го отвориш или плъзнеш
 Downloaded = Изтеглено
 Plugins = Приставки
+Script editor = Редактор на скриптове
 Create a Python island = Създайте остров с Python
 Save to reload the script = Запазете файла, за да презаредите скрипта
 Reload plugins = Презареждане на приставките

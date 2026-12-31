@@ -2,7 +2,9 @@
 
 [Get the Windows app](https://github.com/nerfichka/smooth/releases/latest) · [First run](../README.md#getting-started) · [Русский](../python/README.md)
 
-Install Python 3.11+ on PATH. In **Settings → Islands**, click **Create a Python island** and select a position for **Python 1**. Use the **Open** button beside `main.py` to edit it again. Smooth opens Notepad so opening the file won't run it.
+Install Python 3.11+ on PATH. In **Settings → Islands**, click **Create a Python island** and select a position for **Python 1**. Use the **Open** button beside `main.py` to edit it again.
+
+**Script editor → Choose** lets you select an editor's `.exe`. **Reset** restores automatic detection: VS Code, VS Code Insiders, VSCodium, Cursor, Notepad++, then Windows Notepad. This affects both buttons and leaves Windows file associations unchanged.
 
 ## Replace the starter with a panel
 

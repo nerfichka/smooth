@@ -935,6 +935,7 @@ They wait in the pill for a moment, to be dragged where you need them = Jos trum
 A file waits in the pill once it is complete, to be opened or dragged away = Atsisiųstas failas laukia kapsulėje, kad jį atidarytum arba nuvilktum
 Downloaded = Atsisiųsta
 Plugins = Įskiepiai
+Script editor = Scenarijų rengyklė
 Create a Python island = Kurti „Python“ salelę
 Save to reload the script = Įrašykite failą, kad scenarijus būtų įkeltas iš naujo
 Reload plugins = Iš naujo įkelti įskiepius

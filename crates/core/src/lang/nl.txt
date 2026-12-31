@@ -934,6 +934,7 @@ They wait in the pill for a moment, to be dragged where you need them = Ze wacht
 A file waits in the pill once it is complete, to be opened or dragged away = Een bestand wacht in de pil zodra het compleet is, om te openen of weg te slepen
 Downloaded = Gedownload
 Plugins = Plug-ins
+Script editor = Scripteditor
 Create a Python island = Python-eiland maken
 Save to reload the script = Sla het bestand op om het script te herladen
 Reload plugins = Plug-ins herladen

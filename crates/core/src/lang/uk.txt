@@ -934,6 +934,7 @@ They wait in the pill for a moment, to be dragged where you need them = Нена
 A file waits in the pill once it is complete, to be opened or dragged away = Готовий файл чекає в капсулі: його можна відкрити або перетягнути
 Downloaded = Завантажено
 Plugins = Плагіни
+Script editor = Редактор скриптів
 Create a Python island = Створити острівець на Python
 Save to reload the script = Збережіть файл, щоб перезапустити скрипт
 Reload plugins = Перезапустити плагіни

@@ -761,6 +761,10 @@ fn islands(l: &mut List) {
     l.section(tr("Plugins"));
     l.note(tr("Each is a program that can do whatever you can on this computer. Switch on only those you trust."));
     l.button("Python 3.11+", "main.py · smooth_plugin.py · plugin.toml", tr("Create a Python island"), Act::NewPythonIsland);
+    match cfg.tools.chosen(Tool::PluginEditor) {
+        Some(path) => l.button(tr("Script editor"), path, tr("Reset"), Act::Set(Rc::new(|c| c.tools.plugin_editor.clear()))),
+        None => l.button(tr("Script editor"), &format!("{} · VS Code, VSCodium, Cursor, Notepad++", tr("Automatic")), tr("Choose"), Act::ChooseTool(Tool::PluginEditor)),
+    }
     let guide = if smooth_core::i18n::language_code() == "ru" { "python/README.md" } else { "docs/FORK.md" };
     l.button("Python API", "nerfichka/smooth", tr("Open in the browser"), Act::Url(format!("https://github.com/nerfichka/smooth/blob/islands/{guide}")));
     let mut last = None;

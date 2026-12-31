@@ -538,6 +538,7 @@ Titles next to the icons = アイコンの横にタイトルを表示
 While there is room for them = 空きがある間だけ
 App icon size = アプリアイコンのサイズ
 Plugins = プラグイン
+Script editor = スクリプト エディター
 Create a Python island = Python でアイランドを作成
 Save to reload the script = 保存するとスクリプトが再読み込みされます
 Reload plugins = プラグインを再読み込み

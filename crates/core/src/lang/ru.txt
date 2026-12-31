@@ -535,6 +535,7 @@ Its windows = Его окна
 Titles next to the icons = Заголовки рядом со значками
 While there is room for them = Пока для них есть место
 Plugins = Плагины
+Script editor = Редактор скриптов
 Create a Python island = Создать островок на Python
 Save to reload the script = Сохраните файл, чтобы перезапустить скрипт
 Reload plugins = Перезапустить плагины

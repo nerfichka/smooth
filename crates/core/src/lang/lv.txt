@@ -935,6 +935,7 @@ They wait in the pill for a moment, to be dragged where you need them = Tie brī
 A file waits in the pill once it is complete, to be opened or dragged away = Lejupielādēts fails gaida kapsulā, lai to atvērtu vai aizvilktu
 Downloaded = Lejupielādēts
 Plugins = Spraudņi
+Script editor = Skriptu redaktors
 Create a Python island = Izveidot Python salu
 Save to reload the script = Saglabājiet failu, lai atkārtoti ielādētu skriptu
 Reload plugins = Pārlādēt spraudņus

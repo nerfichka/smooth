@@ -935,6 +935,7 @@ They wait in the pill for a moment, to be dragged where you need them = Chvíľu
 A file waits in the pill once it is complete, to be opened or dragged away = Dokončený súbor počká v pilulke, aby ste ho mohli otvoriť alebo presunúť
 Downloaded = Stiahnuté
 Plugins = Doplnky
+Script editor = Editor skriptov
 Create a Python island = Vytvoriť ostrov v Pythone
 Save to reload the script = Uložením súboru znova načítate skript
 Reload plugins = Znova načítať doplnky

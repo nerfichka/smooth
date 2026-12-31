@@ -939,6 +939,7 @@ They wait in the pill for a moment, to be dragged where you need them = تظهر
 A file waits in the pill once it is complete, to be opened or dragged away = يظهر الملف عند اكتماله في الكبسولة لفتحه أو سحبه
 Downloaded = تم التنزيل
 Plugins = الإضافات
+Script editor = محرر البرامج النصية
 Create a Python island = إنشاء جزيرة بلغة Python
 Save to reload the script = احفظ الملف لإعادة تحميل البرنامج النصي
 Reload plugins = إعادة تحميل الإضافات

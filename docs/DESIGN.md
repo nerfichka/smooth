@@ -588,7 +588,8 @@ Only one automatic snapshot starts at a time; explicit clicks may start another 
 The next delay starts after success. Zero schedules no further automatic run. Failure or timeout leaves a manual restart action.
 Run numbers reject stale replies. Settings imports cannot enable new plugins; the local configuration and plugin directory must be trusted.
 
-The Python button copies a starter and the helper embedded at build time into a new folder. It opens Notepad without running the script.
+The Python button copies a starter and the helper embedded at build time into a new folder. It passes `main.py` as a single argument to
+the selected editor, preferring VS Code in automatic mode. It never uses the `.py` open association, which might run the script.
 One Windows directory notification per enabled folder whose command includes `main.py` watches the script timestamp and length.
 Saves within 350 ms are coalesced. Reloading code reuses the approved command and restarts the folder's process. The explicit
 refresh action restarts all enabled plugins and rescans manifests. There is no polling loop.

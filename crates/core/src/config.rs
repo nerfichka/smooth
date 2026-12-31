@@ -339,14 +339,15 @@ pub struct Config {
     pub tools: Tools,
 }
 
-/// Something of Windows another program can stand in for.
+/// A local program the user can choose.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Tool {
     TaskManager,
     Files,
     Settings,
+    PluginEditor,
 }
-/// Those programs. Empty is the one of Windows.
+/// An empty path selects the default for that task.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Tools {
@@ -354,6 +355,8 @@ pub struct Tools {
     pub file_manager: String,
     /// Gets the address of the page, such as `ms-settings:display`.
     pub settings: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub plugin_editor: String,
 }
 impl Tools {
     pub fn slot(&mut self, t: Tool) -> &mut String {
@@ -361,6 +364,7 @@ impl Tools {
             Tool::TaskManager => &mut self.task_manager,
             Tool::Files => &mut self.file_manager,
             Tool::Settings => &mut self.settings,
+            Tool::PluginEditor => &mut self.plugin_editor,
         }
     }
     /// The path of the program that was chosen. "Copy as path" puts quotes around it.
@@ -369,6 +373,7 @@ impl Tools {
             Tool::TaskManager => &self.task_manager,
             Tool::Files => &self.file_manager,
             Tool::Settings => &self.settings,
+            Tool::PluginEditor => &self.plugin_editor,
         };
         Some(p.trim().trim_matches('"').trim()).filter(|p| !p.is_empty())
     }

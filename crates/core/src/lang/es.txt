@@ -538,6 +538,7 @@ Show all = Mostrar todas
 An icon each = Un icono cada una
 Scrolling over an app = Rueda sobre una aplicación
 Plugins = Complementos
+Script editor = Editor de scripts
 Create a Python island = Crear una isla en Python
 Save to reload the script = Guarda el archivo para recargar el script
 Reload plugins = Recargar complementos

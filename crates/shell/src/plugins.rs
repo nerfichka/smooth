@@ -2,7 +2,7 @@
 use crate::app::{file, App, Tick};
 use crate::jobs::Msg;
 use crate::views::topic;
-use smooth_core::config::{Config, Island};
+use smooth_core::config::{Config, Island, Tool};
 use smooth_core::plugins::{self, Face, Id, Manifest, Member};
 use smooth_platform::plugins::{snapshot, start, Event};
 use std::cell::Cell;
@@ -16,6 +16,33 @@ pub fn dir() -> PathBuf {
 
 const STARTER: &str = include_str!("../../../python/starter.py");
 const SDK: &str = include_str!("../../../python/smooth_plugin.py");
+
+// Opening the .py via "open" could run it. Only look for editors in registered
+// App Paths and standard installation directories, never in the plugin folder.
+fn installed_editors() -> impl Iterator<Item = PathBuf> {
+    use windows::Win32::System::Registry::{HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE};
+    let roots =
+        [std::env::var_os("LOCALAPPDATA").map(|p| PathBuf::from(p).join("Programs")), std::env::var_os("ProgramFiles").map(PathBuf::from), std::env::var_os("ProgramFiles(x86)").map(PathBuf::from)];
+    [r"Microsoft VS Code\Code.exe", r"Microsoft VS Code Insiders\Code - Insiders.exe", r"VSCodium\VSCodium.exe", r"Cursor\Cursor.exe", r"Notepad++\notepad++.exe"].into_iter().flat_map(
+        move |relative| {
+            let filename = Path::new(relative).file_name().unwrap().to_string_lossy();
+            let key = format!(r"Software\Microsoft\Windows\CurrentVersion\App Paths\{filename}");
+            let registered = [HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE].into_iter().filter_map(move |root| smooth_platform::util::reg_text(root, &key, "").map(|p| PathBuf::from(p.trim_matches('"'))));
+            registered.chain(roots.clone().into_iter().flatten().map(move |p| p.join(relative)))
+        },
+    )
+}
+
+fn editor_command(chosen: Option<PathBuf>, candidates: impl Iterator<Item = PathBuf>, file: &Path) -> std::process::Command {
+    let editor = chosen
+        .into_iter()
+        .chain(candidates)
+        .find(|p| p.is_absolute() && p.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("exe")) && p.is_file())
+        .unwrap_or_else(|| smooth_platform::util::system("notepad.exe").into());
+    let mut command = std::process::Command::new(editor);
+    command.arg(file);
+    command
+}
 
 // Reserve a fresh directory first. Never run the script to discover a disabled island.
 fn create_starter(root: &Path, enabled: &[Id]) -> std::io::Result<Id> {
@@ -178,10 +205,9 @@ impl App {
     pub fn edit_python_island(&self, owner: Id) {
         let link = self.link.clone();
         let path = dir().join(owner.name()).join("main.py");
+        let chosen = self.st.cfg.tools.chosen(Tool::PluginEditor).map(PathBuf::from);
         smooth_platform::util::thread("edit island", move || {
-            // Opening a .py via its file association could execute it.
-            let editor = PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into())).join("System32/notepad.exe");
-            if let Err(e) = std::process::Command::new(editor).arg(&path).spawn() {
+            if let Err(e) = editor_command(chosen, installed_editors(), &path).spawn() {
                 link.send(Msg::EditorFailed(format!("{}: {e}", path.display())));
             }
         });
@@ -460,6 +486,24 @@ impl App {
 mod tests {
     use super::*;
     use smooth_core::config::Zone;
+
+    #[test]
+    fn script_is_one_argument_to_the_selected_editor() {
+        let file = Path::new(r"C:\Smooth Islands\Мой островок\main.py");
+        let custom = std::env::current_exe().unwrap();
+        let automatic = PathBuf::from(smooth_platform::util::system("cmd.exe"));
+        let mut config = Config::default();
+        *config.tools.slot(Tool::PluginEditor) = custom.to_string_lossy().into();
+        let saved = Config::parse(&config.text().unwrap());
+        let chosen = saved.tools.chosen(Tool::PluginEditor).map(PathBuf::from);
+        let cmd = editor_command(chosen, [automatic.clone()].into_iter(), file);
+        assert_eq!(cmd.get_program(), custom);
+        assert_eq!(cmd.get_args().collect::<Vec<_>>(), [file.as_os_str()]);
+        let cmd = editor_command(Some(custom.with_extension("missing")), [PathBuf::from("Code.exe"), automatic.clone()].into_iter(), file);
+        assert_eq!(cmd.get_program(), automatic);
+        let fallback = editor_command(None, std::iter::empty(), file);
+        assert_eq!(fallback.get_program(), Path::new(&smooth_platform::util::system("notepad.exe")));
+    }
 
     #[test]
     fn create_isolated_python_islands() {
