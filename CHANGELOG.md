@@ -3,6 +3,19 @@
 What is under a version here becomes the text of its release, and what the program shows before it updates. So it is written for
 those who use Smooth: what they will notice, in plain words.
 
+## 0.7.2
+
+### Choose your Python editor
+
+- Creating a Python island or opening its `main.py` now uses VS Code when available. Automatic detection also checks VS Code Insiders, VSCodium, Cursor and Notepad++ before falling back to Windows Notepad.
+- In **Settings → Islands → Plugins → Script editor**, select **Choose** to pick your editor's `.exe`. **Reset** restores automatic selection. Windows file associations stay unchanged.
+- Existing islands, scripts and layouts need no migration. [Python guide](https://github.com/nerfichka/smooth/blob/islands-v0.7.2/docs/FORK.md)
+
+### Редактор скриптов
+
+- При создании и открытии островка `main.py` теперь открывается в VS Code, если он установлен.
+- Чтобы указать другой редактор, открой **Настройки → Островки → Плагины → Редактор скриптов → Выбрать**. Кнопка **Сбросить** вернёт автоматический выбор. [Инструкция](https://github.com/nerfichka/smooth/blob/islands-v0.7.2/docs/FORK.ru.md)
+
 ## 0.7.1
 
 ### Smooth Islands for Windows 11
